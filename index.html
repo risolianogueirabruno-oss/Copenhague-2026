@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jantar · NÆRVÆR · Copenhague</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Josefin+Sans:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1714;
+    --ink-mid: #4a4440;
+    --ink-light: #8a7e78;
+    --cream: #f5f0e8;
+    --cream-dark: #ede6d6;
+    --gold: #b89a6a;
+    --gold-light: #d4b98a;
+    --white: #fdfaf5;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Josefin Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--serif);
+    min-height: 100vh;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 40px,
+      rgba(255,255,255,0.015) 40px,
+      rgba(255,255,255,0.015) 41px
+    );
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--sans);
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title {
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero-divider {
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+    margin: 1.5rem auto;
+  }
+
+  .hero-sub {
+    font-family: var(--sans);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--ink-light);
+    text-transform: uppercase;
+  }
+
+  .hero-note {
+    margin-top: 2rem;
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--ink-light);
+    max-width: 420px;
+    margin-inline: auto;
+    line-height: 1.7;
+  }
+
+  /* FORM WRAPPER */
+  .form-wrap {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+
+  /* SECTION */
+  .section {
+    margin-bottom: 3rem;
+    opacity: 0;
+    transform: translateY(18px);
+    animation: fadeUp 0.5s forwards;
+  }
+  .section:nth-child(1) { animation-delay: 0.1s; }
+  .section:nth-child(2) { animation-delay: 0.2s; }
+  .section:nth-child(3) { animation-delay: 0.3s; }
+  .section:nth-child(4) { animation-delay: 0.4s; }
+  .section:nth-child(5) { animation-delay: 0.5s; }
+  .section:nth-child(6) { animation-delay: 0.6s; }
+  .section:nth-child(7) { animation-delay: 0.7s; }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid var(--cream-dark);
+  }
+
+  .section-num {
+    font-family: var(--sans);
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+  }
+
+  .section-title {
+    font-size: 1.4rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+  }
+
+  .section-price {
+    font-family: var(--sans);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: var(--ink-light);
+    margin-left: auto;
+  }
+
+  /* FIELDS */
+  .field { margin-bottom: 1.2rem; }
+
+  .field label {
+    display: block;
+    font-family: var(--sans);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--ink-mid);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .field input[type=text],
+  .field textarea {
+    width: 100%;
+    background: var(--white);
+    border: 1px solid var(--cream-dark);
+    border-radius: 0;
+    padding: 0.8rem 1rem;
+    font-family: var(--serif);
+    font-size: 1rem;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .field input[type=text]:focus,
+  .field textarea:focus {
+    border-color: var(--gold);
+  }
+
+  .field textarea {
+    min-height: 90px;
+    resize: vertical;
+  }
+
+  /* OPTIONS */
+  .options { display: flex; flex-direction: column; gap: 2px; }
+
+  .opt {
+    display: grid;
+    grid-template-columns: 20px 1fr auto;
+    align-items: start;
+    gap: 12px;
+    padding: 0.9rem 1rem;
+    background: var(--white);
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+
+  .opt:hover { border-color: var(--cream-dark); }
+  .opt.selected { border-color: var(--gold); background: #faf6ef; }
+
+  .opt input { display: none; }
+
+  .opt-check {
+    width: 16px;
+    height: 16px;
+    border: 1px solid var(--ink-light);
+    border-radius: 50%;
+    margin-top: 3px;
+    flex-shrink: 0;
+    position: relative;
+    transition: border-color 0.15s;
+  }
+
+  .opt.selected .opt-check {
+    border-color: var(--gold);
+    background: var(--gold);
+  }
+
+  .opt.selected .opt-check::after {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    background: var(--white);
+    border-radius: 50%;
+  }
+
+  .opt-check-box {
+    width: 16px;
+    height: 16px;
+    border: 1px solid var(--ink-light);
+    border-radius: 0;
+    margin-top: 3px;
+    flex-shrink: 0;
+    position: relative;
+    transition: border-color 0.15s, background 0.15s;
+  }
+
+  .opt.selected .opt-check-box {
+    border-color: var(--gold);
+    background: var(--gold);
+  }
+
+  .opt.selected .opt-check-box::after {
+    content: '✓';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: var(--white);
+    line-height: 16px;
+    text-align: center;
+  }
+
+  .opt-body { min-width: 0; }
+
+  .opt-name {
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+
+  .opt-desc {
+    font-size: 0.82rem;
+    color: var(--ink-light);
+    font-style: italic;
+    margin-top: 2px;
+    line-height: 1.4;
+  }
+
+  .opt-price {
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .opt-price-eur {
+    font-family: var(--sans);
+    font-size: 0.7rem;
+    color: var(--ink-mid);
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+
+  .opt-price-brl {
+    font-family: var(--sans);
+    font-size: 0.62rem;
+    color: var(--ink-light);
+    white-space: nowrap;
+  }
+
+  /* EXTRAS */
+  .extras-wrap {
+    background: var(--cream-dark);
+    padding: 0.8rem 1rem;
+    margin-top: 2px;
+  }
+
+  .extras-label {
+    font-family: var(--sans);
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--ink-light);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  /* SUBMIT */
+  .submit-area { margin-top: 2.5rem; text-align: center; }
+
+  .submit-btn {
+    background: var(--ink);
+    color: var(--cream);
+    border: none;
+    padding: 1rem 3rem;
+    font-family: var(--sans);
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .submit-btn:hover { background: var(--gold); color: var(--ink); }
+
+  .submit-note {
+    margin-top: 1rem;
+    font-size: 0.82rem;
+    font-style: italic;
+    color: var(--ink-light);
+  }
+
+  /* SUCCESS */
+  .success {
+    display: none;
+    text-align: center;
+    padding: 4rem 2rem;
+  }
+
+  .success-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: var(--gold);
+  }
+
+  .success h2 {
+    font-size: 2rem;
+    font-weight: 300;
+    margin-bottom: 0.5rem;
+  }
+
+  .success p {
+    font-style: italic;
+    color: var(--ink-light);
+    margin-top: 0.5rem;
+    font-size: 1rem;
+  }
+
+  /* ERROR */
+  .error-msg {
+    display: none;
+    background: #fff0f0;
+    border-left: 3px solid #c0392b;
+    padding: 0.8rem 1rem;
+    margin-bottom: 1.5rem;
+    font-family: var(--sans);
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+    color: #c0392b;
+  }
+
+  /* ADMIN LINK */
+  .admin-bar {
+    text-align: center;
+    padding: 1rem;
+    border-top: 1px solid var(--cream-dark);
+    background: var(--ink);
+  }
+
+  .admin-bar a {
+    font-family: var(--sans);
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--ink-light);
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .admin-bar a:hover { color: var(--gold); }
+
+  /* REQUIRED STAR */
+  .req { color: var(--gold); margin-left: 2px; }
+
+  @media (max-width: 480px) {
+    .hero { padding: 3.5rem 1.5rem 3rem; }
+    .opt { grid-template-columns: 20px 1fr; }
+    .opt-price { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-eyebrow">Grupo de Arquitetura · Copenhague 2026</div>
+  <h1 class="hero-title">N<em>Æ</em>RV<em>Æ</em>R</h1>
+  <div class="hero-divider"></div>
+  <div class="hero-sub">Strandgade · Copenhague</div>
+  <p class="hero-note">Preencha suas escolhas para o jantar. Seus pedidos são confidenciais — apenas a organização terá acesso às respostas.</p>
+</header>
+
+<main class="form-wrap">
+  <div class="error-msg" id="errorMsg">Por favor, preencha todos os campos obrigatórios.</div>
+
+  <form id="orderForm">
+
+    <!-- IDENTIFICAÇÃO -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <span class="section-title">Identificação</span>
+      </div>
+      <div class="field">
+        <label>Nome completo <span class="req">*</span></label>
+        <input type="text" id="nome" placeholder="Seu nome completo" required>
+      </div>
+      <div class="field">
+        <label>Restrições alimentares ou observações</label>
+        <textarea id="obs" placeholder="Ex: vegetariano, alergia a frutos do mar, intolerância à lactose..."></textarea>
+      </div>
+    </div>
+
+    <!-- ENTRADA -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <span class="section-title">Entrada</span>
+        <span class="section-price">21,5 EUR · R$ 129</span>
+      </div>
+      <div class="options" data-group="entrada" data-type="radio">
+        <label class="opt" data-value="Atum marinado cru|21.5|129">
+          <input type="radio" name="entrada">
+          <div class="opt-check"></div>
+          <div class="opt-body">
+            <div class="opt-name">Atum marinado cru</div>
+            <div class="opt-desc">Blanquette de frutos do mar, tapioca ponzu e daikon</div>
+          </div>
+          <div class="opt-price"><div class="opt-price-eur">21,5 EUR</div><div class="opt-price-brl">≈ R$ 129</div></div>
+        </label>
+        <label class="opt" data-value="Salada burrata|21.5|129">
+          <input type="radio" name="entrada">
+          <div class="opt-check"></div>
+          <div class="opt-body">
+            <div class="opt-name">Salada burrata</div>
+            <div class="opt-desc">Dois tipos de tomate, burrata fresca e manjericão</div>
+          </div>
+          <div class="opt-price"><div class="opt-price-eur">21,5 EUR</div><div class="opt-price-brl">≈ R$ 129</div></div>
+        </label>
+        <label class="opt" data-value="Bisque de frutos do mar|21.5|129">
+          <input type="radio" name="entrada">
+          <div class="opt-check"></div>
+          <div class="opt-body">
+            <div class="opt-name">Bisque de frutos do mar</div>
+            <div class="opt-desc">Crème fraîche, tomates e ervas</div>
+          </div>
+          <div class="opt-price"><div class="opt-price-eur">21,5 EUR</div><div class="opt-price-brl">≈ R$ 129</div></div>
+        </label>
+        <label class="opt" data-value="Beef tartar Nærvær|21.5|129">
+          <input type="radio" name="entrada">
+          <div class="opt-check"></div>
+          <div class="opt-body">
+            <div class="opt-name">Beef tartar Nærvær</div>
+            <div class="opt-desc">Carne Jersey cortada à faca, creme de trufa e azeda</div>
+          </div>
+          <div class="opt-price"><div class="opt-price-eur">21,5 EUR</div><div class="opt-price-brl">≈ R$ 129</div></div>
+        </label>
+        <label class="opt" data-value="Salada chèvre chaud|21.5|129">
+          <input type="radio" name="entrada">
+          <div class="opt-check"></div>
+          <div class="opt-body">
+            <div class="opt-name">Salada chèvre chaud</div>
+            <div class="opt-desc">Figos, nozes e vinagre balsâmico</div>
+          </div>
+          <div class="opt-price"><div class="opt-price-eur">21,5 EUR</div><div class="opt-price-brl">≈ R$ 129</div></div>
+        </label>
+      </div>
+      <div class="extras-wrap">
+        <div class="extras-label">Extras opcionais · +8,7 EUR (≈ R$ 52) cada</div>
+        <div class="options" data-group="extras-entrada" data-type="checkbox">
+          <label class="opt" data-value="Lagostim na entrada|8.7|52">
+            <input type="checkbox" name="extras-entrada">
+            <div class="opt-check-box"></div>
+            <div class="opt-body"><div class="opt-name">Cauda de lagostim</div></div>
+            <div class="opt-price"><div class="opt-price-eur">+8,7 EUR</div><div class="opt-price-brl">≈ R$ 52</div></div>
+          </label>
+          <label class="opt" data-value="Trufa na entrada|8.7|52">
+            <input type="checkbox" name="extras-entrada">
+            <div class="opt-check-box"></div>
+            <div class="opt-body"><div class="opt-name">Trufa ralada</div></div>
+            <div class="opt-price"><div class="opt-price-eur">+8,7 EUR</div><div class="opt-price-brl">≈ R$ 52</div></div>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRATO PRINCIPAL -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <span class="section-title">Prato principal</span>
+      </div>
+      <div class="options" data-group="prato" data-type="radio">
+        <label class="opt" data-value="Cheeseburger Nærvær|23.5|141">
+          <input type="radio" name="prato">
+          <div class="opt-check"></div>
+          <div class="opt-body">
+            <div class="opt-name">Cheeseburger Nærvær</div>
+            <div class="opt-desc">Hambúrguer de carne dinamarquesa, cheddar, cebola roxa e picles caseiro</div>
+          </div>
+          <div class="opt-price"><div class="opt-price-eur">23,5 EUR</div><div class="opt-price-brl">≈ R$ 141</div></div>
+        </label>
+        <label class="opt" data-value="Moules marinière|23.5|141">
+          <input type="radio" name="prato">
+          <div class="opt-check"></div>
+          <div class="opt-body">
+            <div class="opt-name">Moules marinière</div>
+            <div class="opt-desc">Mexilhões azuis com n'duja</div>
+          </div>
+          <div class="opt-price"><div class="opt-price-eur">23,5 EUR</div><div class="opt-price-brl">≈ R$ 141</div></div>
+        </label>
+        <label class="opt" data-value="Spaghetti cacio e pepe|23.5|141">
+          <input type="radio" name="prato">
+          <div class="opt-check"></div>
+          <div class="opt-body">
+            <div class="opt-name">Spaghetti cacio e pepe</div>
+            <div class="opt-desc">Spaghetti alla chitarra, Pecorino Romano e pimenta-do-reino</div>
+          </div>
+          <div class="opt-price"><div class="opt-price-eur">23,5 EUR</div><div class="opt-price-brl">≈ R$ 141</div></div>
+        </label>
+        <label class="opt" data-value="Codorniz|30|180">
+          <input type="radio" name="prato">
+          <div class="opt-check"></div>
+          <div class="opt-body">
+            <div class="opt-name">Codorniz</div>
+            <div class="opt-desc">Bordelaise de amora, radicchio e sementes de mostarda em conserva</div>
+          </div>
+          <div class="opt-price"><div class="opt-price-eur">30 EUR</div><div class="opt-price-brl">≈ R$ 180</div></div>
+        </label>
+        <label class="opt" data-value="Bacalhau|33.5|201">
+          <input type="radio" name="prato">
+          <div class="opt-check"></div>
+          <div class="opt-body">
+            <div class="opt-name">Bacalhau</div>
+            <div class="opt-desc">Molho beurre blanc, caviart e óleo de urso-do-mato</div>
+          </div>
+          <div class="opt-price"><div class="opt-price-eur">33,5 EUR</div><div class="opt-price-brl">≈ R$ 201</div></div>
+        </label>
+        <label class="opt" data-value="Rib-eye argentino 250g|37|222">
+          <input type="radio" name="prato">
+          <div class="opt-check"></div>
+          <div class="opt-body">
+            <div class="opt-name">Rib-eye argentino (250g)</div>
+            <div class="opt-desc">Rib-eye grelhado com molho bordelaise</div>
+          </div>
+          <div class="opt-price"><div class="opt-price-eur">37 EUR</div><div class="opt-price-brl">≈ R$ 222</div></div>
+        </label>
+      </div>
+      <div class="extras-wrap">
+        <div class="extras-label">Extras opcionais · +8,7 EUR (≈ R$ 52) cada</div>
+        <div class="options" data-group="extras-prato" data-type="checkbox">
+          <label class="opt" data-value="Lagostim no prato|8.7|52">
+            <input type="checkbox" name="extras-prato">
+            <div class="opt-check-box"></div>
+            <div class="opt-body"><div class="opt-name">Cauda de lagostim</div></div>
+            <div class="opt-price"><div class="opt-price-eur">+8,7 EUR</div><div class="opt-price-brl">≈ R$ 52</div></div>
+          </label>
+          <label class="opt" data-value="Trufa no prato|8.7|52">
+            <input type="checkbox" name="extras-prato">
+            <div class="opt-check-box"></div>
+            <div class="opt-body"><div class="opt-name">Trufa ralada</div></div>
+            <div class="opt-price"><div class="opt-price-eur">+8,7 EUR</div><div class="opt-price-brl">≈ R$ 52</div></div>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACOMPANHAMENTO -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">04</span>
+        <span class="section-title">Acompanhamento</span>
+      </div>
+      <div class="options" data-group="acomp" data-type="radio">
+        <label class="opt" data-value="Purê de batata|8.7|52">
+          <input type="radio" name="acomp">
+          <div class="opt-check"></div>
+          <div class="opt-body"><div class="opt-name">Purê de batata</div><div class="opt-desc">Com manteiga dourada e pimenta fresca</div></div>
+          <div class="opt-price"><div class="opt-price-eur">8,7 EUR</div><div class="opt-price-brl">≈ R$ 52</div></div>
+        </label>
+        <label class="opt" data-value="Batatas fritas|8.7|52">
+          <input type="radio" name="acomp">
+          <div class="opt-check"></div>
+          <div class="opt-body"><div class="opt-name">Batatas fritas</div><div class="opt-desc">Com aioli, chilli, trufa ou ketchup</div></div>
+          <div class="opt-price"><div class="opt-price-eur">8,7 EUR</div><div class="opt-price-brl">≈ R$ 52</div></div>
+        </label>
+        <label class="opt" data-value="Batatas fritas com trufa|10|60">
+          <input type="radio" name="acomp">
+          <div class="opt-check"></div>
+          <div class="opt-body"><div class="opt-name">Batatas fritas com trufa</div><div class="opt-desc">Com aioli, chilli, trufa ou ketchup</div></div>
+          <div class="opt-price"><div class="opt-price-eur">10 EUR</div><div class="opt-price-brl">≈ R$ 60</div></div>
+        </label>
+        <label class="opt" data-value="Salada de vagem|8.7|52">
+          <input type="radio" name="acomp">
+          <div class="opt-check"></div>
+          <div class="opt-body"><div class="opt-name">Salada de vagem</div><div class="opt-desc">Haricot verts, stracciatella e avelãs caramelizadas</div></div>
+          <div class="opt-price"><div class="opt-price-eur">8,7 EUR</div><div class="opt-price-brl">≈ R$ 52</div></div>
+        </label>
+        <label class="opt" data-value="Pão e manteiga|6|36">
+          <input type="radio" name="acomp">
+          <div class="opt-check"></div>
+          <div class="opt-body"><div class="opt-name">Pão e manteiga</div><div class="opt-desc">Pão de fermentação natural com manteiga dourada batida</div></div>
+          <div class="opt-price"><div class="opt-price-eur">6 EUR</div><div class="opt-price-brl">≈ R$ 36</div></div>
+        </label>
+        <label class="opt" data-value="Sem acompanhamento|0|0">
+          <input type="radio" name="acomp">
+          <div class="opt-check"></div>
+          <div class="opt-body"><div class="opt-name">Sem acompanhamento</div></div>
+          <div class="opt-price"><div class="opt-price-eur">—</div></div>
+        </label>
+      </div>
+    </div>
+
+    <!-- SOBREMESA -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">05</span>
+        <span class="section-title">Sobremesa</span>
+      </div>
+      <div class="options" data-group="sobre" data-type="radio">
+        <label class="opt" data-value="Crème brûlée|15.5|93">
+          <input type="radio" name="sobre">
+          <div class="opt-check"></div>
+          <div class="opt-body"><div class="opt-name">Crème brûlée</div><div class="opt-desc">Receita caseira com baunilha da Polinésia</div></div>
+          <div class="opt-price"><div class="opt-price-eur">15,5 EUR</div><div class="opt-price-brl">≈ R$ 93</div></div>
+        </label>
+        <label class="opt" data-value="Morango|15.5|93">
+          <input type="radio" name="sobre">
+          <div class="opt-check"></div>
+          <div class="opt-body"><div class="opt-name">Morango</div><div class="opt-desc">Tarte de chocolate, creme de mascarpone e coulis de morango</div></div>
+          <div class="opt-price"><div class="opt-price-eur">15,5 EUR</div><div class="opt-price-brl">≈ R$ 93</div></div>
+        </label>
+        <label class="opt" data-value="Croissant sobremesa|15.5|93">
+          <input type="radio" name="sobre">
+          <div class="opt-check"></div>
+          <div class="opt-body"><div class="opt-name">Croissant</div><div class="opt-desc">Sorvete de Baileys, caramelo de rum, avelãs e tâmaras</div></div>
+          <div class="opt-price"><div class="opt-price-eur">15,5 EUR</div><div class="opt-price-brl">≈ R$ 93</div></div>
+        </label>
+        <label class="opt" data-value="Queijos franceses 3 tipos|19.5|117">
+          <input type="radio" name="sobre">
+          <div class="opt-check"></div>
+          <div class="opt-body"><div class="opt-name">Queijos franceses — 3 tipos</div><div class="opt-desc">Brilliat Savarin, Morbier, Tomme de Chèvre, Époisse, Fourme d'Ambert</div></div>
+          <div class="opt-price"><div class="opt-price-eur">19,5 EUR</div><div class="opt-price-brl">≈ R$ 117</div></div>
+        </label>
+        <label class="opt" data-value="Queijos franceses 5 tipos|23.5|141">
+          <input type="radio" name="sobre">
+          <div class="opt-check"></div>
+          <div class="opt-body"><div class="opt-name">Queijos franceses — 5 tipos</div><div class="opt-desc">Brilliat Savarin, Morbier, Tomme de Chèvre, Époisse, Fourme d'Ambert</div></div>
+          <div class="opt-price"><div class="opt-price-eur">23,5 EUR</div><div class="opt-price-brl">≈ R$ 141</div></div>
+        </label>
+        <label class="opt" data-value="Sem sobremesa|0|0">
+          <input type="radio" name="sobre">
+          <div class="opt-check"></div>
+          <div class="opt-body"><div class="opt-name">Sem sobremesa</div></div>
+          <div class="opt-price"><div class="opt-price-eur">—</div></div>
+        </label>
+      </div>
+    </div>
+
+    <!-- BEBIDAS -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">06</span>
+        <span class="section-title">Drinque</span>
+        <span class="section-price">preço único · 16,8 EUR</span>
+      </div>
+      <div class="options" data-group="drink" data-type="radio">
+        <label class="opt" data-value="Spritz|16.8|101">
+          <input type="radio" name="drink">
+          <div class="opt-check"></div>
+          <div class="opt-body"><div class="opt-name">Spritz</div><div class="opt-desc">Aperol, Limoncello, Sarti ou Campari</div></div>
+          <div class="opt-price"><div class="opt-price-eur">16,8 EUR</div><div class="opt-price-brl">≈ R$ 101</div></div>
+        </label>
+        <label class="opt" data-value="Elderflower Sour|16.8|101">
+          <input type="radio" name="drink">
+          <div class="opt-check"></div>
+          <div class="opt-body"><div class="opt-name">Elderflower Sour</div><div class="opt-desc">Gin, licor de sabugueiro, limão, clara de ovo</div></div>
+          <div class="opt-price"><div class="opt-price-eur">16,8 EUR</div><div class="opt-price-brl">≈ R$ 101</div></div>
+        </label>
+        <label class="opt" data-value="Espresso Martini|16.8|101">
+          <input type="radio" name="drink">
+          <div class="opt-check"></div>
+          <div class="opt-body"><div class="opt-name">Espresso Martini</div><div class="opt-desc">Vodka, licor de café, espresso</div></div>
+          <div class="opt-price"><div class="opt-price-eur">16,8 EUR</div><div class="opt-price-brl">≈ R$ 101</div></div>
+        </label>
+        <label class="opt" data-value="Paloma|16.8|101">
+          <input type="radio" name="drink">
+          <div class="opt-check"></div>
+          <div class="opt-body"><div class="opt-name">Paloma</div><div class="opt-desc">Tequila, soda de toranja, grapefruit</div></div>
+          <div class="opt-price"><div class="opt-price-eur">16,8 EUR</div><div class="opt-price-brl">≈ R$ 101</div></div>
+        </label>
+        <label class="opt" data-value="Monkey Tonic|16.8|101">
+          <input type="radio" name="drink">
+          <div class="opt-check"></div>
+          <div class="opt-body"><div class="opt-name">Monkey Tonic</div><div class="opt-desc">Monkey 47 Gin, tônica 3 Cent</div></div>
+          <div class="opt-price"><div class="opt-price-eur">16,8 EUR</div><div class="opt-price-brl">≈ R$ 101</div></div>
+        </label>
+        <label class="opt" data-value="Sem drinque|0|0">
+          <input type="radio" name="drink">
+          <div class="opt-check"></div>
+          <div class="opt-body"><div class="opt-name">Sem drinque</div></div>
+          <div class="opt-price"><div class="opt-price-eur">—</div></div>
+        </label>
+      </div>
+    </div>
+
+    <!-- VINHO -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">07</span>
+        <span class="section-title">Vinho</span>
+        <span class="section-price">por taça</span>
+      </div>
+      <div class="options" data-group="vinho" data-type="radio">
+        <label class="opt" data-value="Champagne Collet Brut|18.8|113">
+          <input type="radio" name="vinho">
+          <div class="opt-check"></div>
+          <div class="opt-body"><div class="opt-name">Champagne Collet Brut</div><div class="opt-desc">NV · Aÿ · França</div></div>
+          <div class="opt-price"><div class="opt-price-eur">18,8 EUR</div><div class="opt-price-brl">≈ R$ 113</div></div>
+        </label>
+        <label class="opt" data-value="Sancerre Les Charmes Sauvignon Blanc|15.4|92">
+          <input type="radio" name="vinho">
+          <div class="opt-check"></div>
+          <div class="opt-body"><div class="opt-name">Sancerre Les Charmes</div><div class="opt-desc">2024 · Andre Vatan · Sauvignon Blanc</div></div>
+          <div class="opt-price"><div class="opt-price-eur">15,4 EUR</div><div class="opt-price-brl">≈ R$ 92</div></div>
+        </label>
+        <label class="opt" data-value="Mâcon Chardonnay Domaine Duvert|16.8|101">
+          <input type="radio" name="vinho">
+          <div class="opt-check"></div>
+          <div class="opt-body"><div class="opt-name">Mâcon Chardonnay</div><div class="opt-desc">2024 · Domaine Duvert · Borgonha</div></div>
+          <div class="opt-price"><div class="opt-price-eur">16,8 EUR</div><div class="opt-price-brl">≈ R$ 101</div></div>
+        </label>
+        <label class="opt" data-value="Bourgogne Pinot Noir Faiveley|18.1|109">
+          <input type="radio" name="vinho">
+          <div class="opt-check"></div>
+          <div class="opt-body"><div class="opt-name">Bourgogne Pinot Noir</div><div class="opt-desc">2023 · Faiveley · Borgonha</div></div>
+          <div class="opt-price"><div class="opt-price-eur">18,1 EUR</div><div class="opt-price-brl">≈ R$ 109</div></div>
+        </label>
+        <label class="opt" data-value="Nebbiolo d'Alba Poderi Colla|18.1|109">
+          <input type="radio" name="vinho">
+          <div class="opt-check"></div>
+          <div class="opt-body"><div class="opt-name">Nebbiolo d'Alba Drago</div><div class="opt-desc">2022 · Poderi Colla · Piemonte</div></div>
+          <div class="opt-price"><div class="opt-price-eur">18,1 EUR</div><div class="opt-price-brl">≈ R$ 109</div></div>
+        </label>
+        <label class="opt" data-value="Riesling 0% sem álcool Leitz|12.7|76">
+          <input type="radio" name="vinho">
+          <div class="opt-check"></div>
+          <div class="opt-body"><div class="opt-name">Riesling 0% — sem álcool</div><div class="opt-desc">Weingut Leitz · Alemanha</div></div>
+          <div class="opt-price"><div class="opt-price-eur">12,7 EUR</div><div class="opt-price-brl">≈ R$ 76</div></div>
+        </label>
+        <label class="opt" data-value="Sem vinho|0|0">
+          <input type="radio" name="vinho">
+          <div class="opt-check"></div>
+          <div class="opt-body"><div class="opt-name">Sem vinho</div></div>
+          <div class="opt-price"><div class="opt-price-eur">—</div></div>
+        </label>
+      </div>
+    </div>
+
+    <!-- CAFÉ -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">08</span>
+        <span class="section-title">Café ou chá</span>
+      </div>
+      <div class="options" data-group="cafe" data-type="radio">
+        <label class="opt" data-value="Espresso|5.4|32">
+          <input type="radio" name="cafe">
+          <div class="opt-check"></div>
+          <div class="opt-body"><div class="opt-name">Espresso</div><div class="opt-desc">Copenhagen Coffee Lab</div></div>
+          <div class="opt-price"><div class="opt-price-eur">5,4 EUR</div><div class="opt-price-brl">≈ R$ 32</div></div>
+        </label>
+        <label class="opt" data-value="Cappuccino|6.7|40">
+          <input type="radio" name="cafe">
+          <div class="opt-check"></div>
+          <div class="opt-body"><div class="opt-name">Cappuccino</div><div class="opt-desc">Copenhagen Coffee Lab</div></div>
+          <div class="opt-price"><div class="opt-price-eur">6,7 EUR</div><div class="opt-price-brl">≈ R$ 40</div></div>
+        </label>
+        <label class="opt" data-value="Latte|7.4|44">
+          <input type="radio" name="cafe">
+          <div class="opt-check"></div>
+          <div class="opt-body"><div class="opt-name">Latte</div><div class="opt-desc">Copenhagen Coffee Lab</div></div>
+          <div class="opt-price"><div class="opt-price-eur">7,4 EUR</div><div class="opt-price-brl">≈ R$ 44</div></div>
+        </label>
+        <label class="opt" data-value="Chá TeSelskabet|7.4|44">
+          <input type="radio" name="cafe">
+          <div class="opt-check"></div>
+          <div class="opt-body"><div class="opt-name">Chá</div><div class="opt-desc">TeSelskabet · Breakfast, Earl Grey, Sencha, Hortelã ou Branco orgânico</div></div>
+          <div class="opt-price"><div class="opt-price-eur">7,4 EUR</div><div class="opt-price-brl">≈ R$ 44</div></div>
+        </label>
+        <label class="opt" data-value="Sem café ou chá|0|0">
+          <input type="radio" name="cafe">
+          <div class="opt-check"></div>
+          <div class="opt-body"><div class="opt-name">Sem café ou chá</div></div>
+          <div class="opt-price"><div class="opt-price-eur">—</div></div>
+        </label>
+      </div>
+    </div>
+
+    <div class="submit-area">
+      <button type="submit" class="submit-btn">Enviar pedido</button>
+      <p class="submit-note">Seus dados são confidenciais e visíveis apenas pela organização.</p>
+    </div>
+
+  </form>
+
+  <div class="success" id="successMsg">
+    <div class="success-icon">✦</div>
+    <h2>Pedido registrado</h2>
+    <div style="width:40px;height:1px;background:var(--gold);margin:1rem auto;"></div>
+    <p>Obrigado! Seu pedido foi enviado à organização.</p>
+    <p style="margin-top:0.5rem;">Até Copenhague.</p>
+  </div>
+</main>
+
+<footer class="admin-bar">
+  <a href="admin.html">Acesso restrito · organização</a>
+</footer>
+
+<script>
+  const STORAGE_KEY = 'naervaer_pedidos';
+
+  document.querySelectorAll('.options').forEach(group => {
+    const type = group.dataset.type;
+    group.querySelectorAll('.opt').forEach(opt => {
+      opt.addEventListener('click', () => {
+        if (type === 'radio') {
+          group.querySelectorAll('.opt').forEach(o => o.classList.remove('selected'));
+          opt.classList.add('selected');
+          opt.querySelector('input').checked = true;
+        } else {
+          opt.classList.toggle('selected');
+          opt.querySelector('input').checked = opt.classList.contains('selected');
+        }
+      });
+    });
+  });
+
+  document.getElementById('orderForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const nome = document.getElementById('nome').value.trim();
+    if (!nome) {
+      document.getElementById('errorMsg').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    document.getElementById('errorMsg').style.display = 'none';
+
+    const getRadio = (group) => {
+      const sel = document.querySelector(`.options[data-group="${group}"] .opt.selected`);
+      return sel ? sel.dataset.value : null;
+    };
+    const getChecks = (group) => {
+      return [...document.querySelectorAll(`.options[data-group="${group}"] .opt.selected`)]
+        .map(o => o.dataset.value);
+    };
+
+    const pedido = {
+      id: Date.now(),
+      timestamp: new Date().toLocaleString('pt-BR'),
+      nome,
+      obs: document.getElementById('obs').value.trim(),
+      entrada: getRadio('entrada'),
+      extrasEntrada: getChecks('extras-entrada'),
+      prato: getRadio('prato'),
+      extrasPrato: getChecks('extras-prato'),
+      acomp: getRadio('acomp'),
+      sobre: getRadio('sobre'),
+      drink: getRadio('drink'),
+      vinho: getRadio('vinho'),
+      cafe: getRadio('cafe'),
+    };
+
+    const existing = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    existing.push(pedido);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
+
+    document.getElementById('orderForm').style.display = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+</body>
+</html>

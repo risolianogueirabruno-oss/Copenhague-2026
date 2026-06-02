@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin · NÆRVÆR · Jantar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Josefin+Sans:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #1a1714;
+    --ink-mid: #4a4440;
+    --ink-light: #8a7e78;
+    --cream: #f5f0e8;
+    --cream-dark: #ede6d6;
+    --gold: #b89a6a;
+    --gold-light: #d4b98a;
+    --white: #fdfaf5;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Josefin Sans', sans-serif;
+  }
+  body { background: var(--cream); color: var(--ink); font-family: var(--serif); min-height: 100vh; }
+
+  /* LOGIN */
+  .login-wrap {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+  }
+  .login-box {
+    background: var(--white);
+    border: 1px solid var(--cream-dark);
+    padding: 3rem 2.5rem;
+    width: 100%;
+    max-width: 380px;
+    text-align: center;
+  }
+  .login-brand {
+    font-family: var(--sans);
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .login-title {
+    font-size: 1.8rem;
+    font-weight: 300;
+    margin-bottom: 0.3rem;
+  }
+  .login-sub {
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--ink-light);
+    margin-bottom: 2rem;
+  }
+  .login-box input[type=password] {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--cream-dark);
+    background: var(--cream);
+    font-family: var(--sans);
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    color: var(--ink);
+    outline: none;
+    text-align: center;
+    margin-bottom: 1rem;
+    transition: border-color 0.2s;
+  }
+  .login-box input[type=password]:focus { border-color: var(--gold); }
+  .login-btn {
+    width: 100%;
+    padding: 0.8rem;
+    background: var(--ink);
+    color: var(--cream);
+    border: none;
+    font-family: var(--sans);
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .login-btn:hover { background: var(--gold); color: var(--ink); }
+  .login-err {
+    display: none;
+    margin-top: 0.8rem;
+    font-family: var(--sans);
+    font-size: 0.65rem;
+    color: #c0392b;
+    letter-spacing: 0.05em;
+  }
+
+  /* ADMIN PANEL */
+  .panel { display: none; }
+  .top-bar {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .top-brand { font-family: var(--sans); font-size: 0.6rem; letter-spacing: 0.3em; color: var(--gold); }
+  .top-title { font-size: 1rem; font-weight: 300; }
+  .top-actions { display: flex; gap: 1rem; }
+  .top-btn {
+    font-family: var(--sans);
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    color: var(--ink-light);
+    background: none;
+    border: 1px solid #333;
+    padding: 0.4rem 0.8rem;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .top-btn:hover { color: var(--gold); border-color: var(--gold); }
+
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1px;
+    background: var(--cream-dark);
+    border-bottom: 1px solid var(--cream-dark);
+  }
+  .stat {
+    background: var(--white);
+    padding: 1.2rem 1.5rem;
+    text-align: center;
+  }
+  .stat-num {
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: var(--sans);
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    color: var(--ink-light);
+    text-transform: uppercase;
+    margin-top: 0.3rem;
+  }
+
+  .content { max-width: 1000px; margin: 0 auto; padding: 2rem 1.5rem; }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--cream-dark);
+  }
+  .section-head h2 { font-size: 1.3rem; font-weight: 400; }
+  .section-head span {
+    font-family: var(--sans);
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    color: var(--ink-light);
+  }
+
+  /* CARDS */
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; margin-bottom: 3rem; }
+  .card {
+    background: var(--white);
+    border: 1px solid var(--cream-dark);
+    padding: 1.2rem 1.5rem;
+  }
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--cream-dark);
+  }
+  .card-name { font-size: 1.1rem; font-weight: 400; }
+  .card-time {
+    font-family: var(--sans);
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    color: var(--ink-light);
+  }
+  .card-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 5px 0;
+    border-bottom: 1px solid var(--cream-dark);
+    font-size: 0.88rem;
+  }
+  .card-row:last-of-type { border-bottom: none; }
+  .card-key {
+    font-family: var(--sans);
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    color: var(--ink-light);
+    text-transform: uppercase;
+    padding-top: 2px;
+    min-width: 80px;
+  }
+  .card-val { color: var(--ink); text-align: right; flex: 1; padding-left: 1rem; font-style: italic; }
+  .card-val.none { color: var(--ink-light); font-style: normal; font-family: var(--sans); font-size: 0.65rem; }
+  .card-total {
+    margin-top: 0.8rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--cream-dark);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .card-total-label { font-family: var(--sans); font-size: 0.6rem; letter-spacing: 0.12em; color: var(--gold); text-transform: uppercase; }
+  .card-total-val { font-size: 1.1rem; }
+  .card-total-brl { font-family: var(--sans); font-size: 0.65rem; color: var(--ink-light); }
+
+  /* SUMMARY TABLE */
+  .summary-table-wrap { overflow-x: auto; margin-bottom: 3rem; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  th {
+    font-family: var(--sans);
+    font-size: 0.58rem;
+    letter-spacing: 0.15em;
+    color: var(--ink-light);
+    text-transform: uppercase;
+    text-align: left;
+    padding: 0.5rem 0.8rem;
+    border-bottom: 1px solid var(--cream-dark);
+    white-space: nowrap;
+  }
+  td {
+    padding: 0.7rem 0.8rem;
+    border-bottom: 1px solid var(--cream-dark);
+    color: var(--ink);
+    vertical-align: top;
+  }
+  tr:hover td { background: var(--cream); }
+  td.none { color: var(--ink-light); font-style: italic; font-size: 0.8rem; }
+
+  /* TALLY CHART */
+  .tally-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.5rem; margin-bottom: 3rem; }
+  .tally-block h3 { font-size: 1rem; font-weight: 400; margin-bottom: 0.8rem; font-style: italic; }
+  .tally-row { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+  .tally-label { font-family: var(--sans); font-size: 0.65rem; letter-spacing: 0.05em; color: var(--ink-mid); flex: 1; min-width: 0; }
+  .tally-bar-wrap { width: 80px; height: 4px; background: var(--cream-dark); flex-shrink: 0; }
+  .tally-bar { height: 4px; background: var(--gold); transition: width 0.5s; }
+  .tally-count { font-family: var(--sans); font-size: 0.65rem; color: var(--ink-light); min-width: 16px; text-align: right; }
+
+  .empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--ink-light);
+    font-style: italic;
+    font-size: 1.1rem;
+  }
+
+  @media (max-width: 600px) {
+    .top-bar { flex-direction: column; gap: 0.8rem; text-align: center; }
+    .content { padding: 1.5rem 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="login-wrap" id="loginWrap">
+  <div class="login-box">
+    <div class="login-brand">N Æ R V Æ R</div>
+    <h1 class="login-title">Painel admin</h1>
+    <p class="login-sub">Acesso restrito à organização</p>
+    <input type="password" id="passInput" placeholder="••••••••" onkeydown="if(event.key==='Enter') doLogin()">
+    <button class="login-btn" onclick="doLogin()">Entrar</button>
+    <p class="login-err" id="loginErr">Senha incorreta. Tente novamente.</p>
+  </div>
+</div>
+
+<!-- PAINEL -->
+<div class="panel" id="adminPanel">
+  <div class="top-bar">
+    <div>
+      <div class="top-brand">N Æ R V Æ R · Copenhague</div>
+      <div class="top-title">Painel de pedidos</div>
+    </div>
+    <div class="top-actions">
+      <button class="top-btn" onclick="exportCSV()">Exportar CSV</button>
+      <button class="top-btn" onclick="clearAll()">Limpar dados</button>
+      <button class="top-btn" onclick="doLogout()">Sair</button>
+    </div>
+  </div>
+
+  <div class="stats-bar" id="statsBar"></div>
+
+  <div class="content">
+    <div id="emptyState" class="empty-state" style="display:none">
+      Nenhum pedido recebido ainda.<br>
+      <span style="font-family:var(--sans);font-size:0.7rem;letter-spacing:0.1em;color:var(--ink-light);margin-top:0.5rem;display:block;">Compartilhe o link do formulário com os participantes.</span>
+    </div>
+
+    <div id="mainContent">
+      <div class="section-head"><h2>Resumo por item</h2><span>todos os pedidos</span></div>
+      <div class="tally-grid" id="tallyGrid"></div>
+
+      <div class="section-head"><h2>Pedidos individuais</h2><span id="countLabel"></span></div>
+      <div class="cards" id="cardsWrap"></div>
+
+      <div class="section-head"><h2>Tabela completa</h2><span>para exportação</span></div>
+      <div class="summary-table-wrap">
+        <table id="summaryTable">
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>Entrada</th>
+              <th>Extras entrada</th>
+              <th>Prato</th>
+              <th>Extras prato</th>
+              <th>Acomp.</th>
+              <th>Sobremesa</th>
+              <th>Drinque</th>
+              <th>Vinho</th>
+              <th>Café</th>
+              <th>Total EUR</th>
+              <th>Obs.</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const STORAGE_KEY = 'naervaer_pedidos';
+  const ADMIN_PASS = 'naervaer2026';
+
+  function doLogin() {
+    const pass = document.getElementById('passInput').value;
+    if (pass === ADMIN_PASS) {
+      document.getElementById('loginWrap').style.display = 'none';
+      document.getElementById('adminPanel').style.display = 'block';
+      renderPanel();
+    } else {
+      document.getElementById('loginErr').style.display = 'block';
+    }
+  }
+
+  function doLogout() {
+    document.getElementById('loginWrap').style.display = 'flex';
+    document.getElementById('adminPanel').style.display = 'none';
+    document.getElementById('passInput').value = '';
+  }
+
+  function getPedidos() {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+  }
+
+  function parseItem(val) {
+    if (!val) return { name: null, eur: 0, brl: 0 };
+    const p = val.split('|');
+    return { name: p[0], eur: parseFloat(p[1]) || 0, brl: parseFloat(p[2]) || 0 };
+  }
+
+  function calcTotal(p) {
+    let t = 0;
+    [p.entrada, p.prato, p.acomp, p.sobre, p.drink, p.vinho, p.cafe].forEach(v => { t += parseItem(v).eur; });
+    (p.extrasEntrada || []).forEach(v => { t += parseItem(v).eur; });
+    (p.extrasPrato || []).forEach(v => { t += parseItem(v).eur; });
+    return t;
+  }
+
+  function renderPanel() {
+    const pedidos = getPedidos();
+    const statsBar = document.getElementById('statsBar');
+
+    if (pedidos.length === 0) {
+      document.getElementById('emptyState').style.display = 'block';
+      document.getElementById('mainContent').style.display = 'none';
+      const totalEur = 0;
+      statsBar.innerHTML = `
+        <div class="stat"><div class="stat-num">0</div><div class="stat-label">Pedidos</div></div>
+        <div class="stat"><div class="stat-num">0 EUR</div><div class="stat-label">Total estimado</div></div>
+      `;
+      return;
+    }
+
+    document.getElementById('emptyState').style.display = 'none';
+    document.getElementById('mainContent').style.display = 'block';
+
+    const totalEur = pedidos.reduce((s, p) => s + calcTotal(p), 0);
+    const avgEur = totalEur / pedidos.length;
+
+    statsBar.innerHTML = `
+      <div class="stat"><div class="stat-num">${pedidos.length}</div><div class="stat-label">Pedidos</div></div>
+      <div class="stat"><div class="stat-num">${totalEur.toFixed(0)} EUR</div><div class="stat-label">Total geral</div></div>
+      <div class="stat"><div class="stat-num">${avgEur.toFixed(0)} EUR</div><div class="stat-label">Média por pessoa</div></div>
+      <div class="stat"><div class="stat-num">R$ ${Math.round(totalEur * 6)}</div><div class="stat-label">Total em reais</div></div>
+    `;
+
+    document.getElementById('countLabel').textContent = `${pedidos.length} participante${pedidos.length !== 1 ? 's' : ''}`;
+
+    // TALLY
+    const fields = [
+      { label: 'Entradas', key: 'entrada' },
+      { label: 'Pratos principais', key: 'prato' },
+      { label: 'Acompanhamentos', key: 'acomp' },
+      { label: 'Sobremesas', key: 'sobre' },
+      { label: 'Drinques', key: 'drink' },
+      { label: 'Vinhos', key: 'vinho' },
+      { label: 'Café & chá', key: 'cafe' },
+    ];
+
+    const tallyGrid = document.getElementById('tallyGrid');
+    tallyGrid.innerHTML = fields.map(f => {
+      const counts = {};
+      pedidos.forEach(p => {
+        const name = parseItem(p[f.key]).name;
+        if (name && name !== 'Sem ' + f.label.toLowerCase()) {
+          counts[name] = (counts[name] || 0) + 1;
+        }
+      });
+      const max = Math.max(...Object.values(counts), 1);
+      const rows = Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([name, count]) => `
+        <div class="tally-row">
+          <div class="tally-label">${name}</div>
+          <div class="tally-bar-wrap"><div class="tally-bar" style="width:${Math.round(count/max*100)}%"></div></div>
+          <div class="tally-count">${count}</div>
+        </div>
+      `).join('');
+      return `<div class="tally-block"><h3>${f.label}</h3>${rows || '<p style="font-family:var(--sans);font-size:0.65rem;color:var(--ink-light)">Nenhuma escolha</p>'}</div>`;
+    }).join('');
+
+    // CARDS
+    const cardsWrap = document.getElementById('cardsWrap');
+    cardsWrap.innerHTML = pedidos.map(p => {
+      const total = calcTotal(p);
+      const row = (key, val, extras) => {
+        const name = parseItem(val).name;
+        const extrasStr = (extras || []).map(e => parseItem(e).name).filter(Boolean).join(', ');
+        return `
+          <div class="card-row">
+            <span class="card-key">${key}</span>
+            <span class="card-val ${!name ? 'none' : ''}">${name || '—'}${extrasStr ? '<br><span style="font-size:0.75rem;color:var(--ink-light);font-style:normal">+ ' + extrasStr + '</span>' : ''}</span>
+          </div>`;
+      };
+      return `
+        <div class="card">
+          <div class="card-header">
+            <span class="card-name">${p.nome}</span>
+            <span class="card-time">${p.timestamp}</span>
+          </div>
+          ${row('Entrada', p.entrada, p.extrasEntrada)}
+          ${row('Prato', p.prato, p.extrasPrato)}
+          ${row('Acomp.', p.acomp)}
+          ${row('Sobremesa', p.sobre)}
+          ${row('Drinque', p.drink)}
+          ${row('Vinho', p.vinho)}
+          ${row('Café', p.cafe)}
+          ${p.obs ? `<div class="card-row"><span class="card-key">Obs.</span><span class="card-val" style="font-size:0.82rem">${p.obs}</span></div>` : ''}
+          <div class="card-total">
+            <span class="card-total-label">Total estimado</span>
+            <span><span class="card-total-val">${total.toFixed(1)} EUR</span> <span class="card-total-brl">≈ R$ ${Math.round(total * 6)}</span></span>
+          </div>
+        </div>`;
+    }).join('');
+
+    // TABLE
+    const tableBody = document.getElementById('tableBody');
+    tableBody.innerHTML = pedidos.map(p => {
+      const total = calcTotal(p);
+      const n = (val) => parseItem(val).name || '—';
+      const extras = (arr) => (arr || []).map(e => parseItem(e).name).filter(Boolean).join(', ') || '—';
+      return `<tr>
+        <td><strong>${p.nome}</strong></td>
+        <td>${n(p.entrada)}</td>
+        <td>${extras(p.extrasEntrada)}</td>
+        <td>${n(p.prato)}</td>
+        <td>${extras(p.extrasPrato)}</td>
+        <td>${n(p.acomp)}</td>
+        <td>${n(p.sobre)}</td>
+        <td>${n(p.drink)}</td>
+        <td>${n(p.vinho)}</td>
+        <td>${n(p.cafe)}</td>
+        <td>${total.toFixed(1)} EUR</td>
+        <td class="${!p.obs ? 'none' : ''}">${p.obs || '—'}</td>
+      </tr>`;
+    }).join('');
+  }
+
+  function exportCSV() {
+    const pedidos = getPedidos();
+    if (!pedidos.length) return alert('Nenhum pedido para exportar.');
+    const n = (val) => (val ? val.split('|')[0] : '—');
+    const extras = (arr) => (arr || []).map(e => e.split('|')[0]).filter(Boolean).join(' + ') || '—';
+    const header = ['Nome','Entrada','Extras entrada','Prato','Extras prato','Acomp.','Sobremesa','Drinque','Vinho','Café','Total EUR','Total BRL','Observações','Horário'];
+    const rows = pedidos.map(p => {
+      const total = calcTotal(p);
+      return [p.nome, n(p.entrada), extras(p.extrasEntrada), n(p.prato), extras(p.extrasPrato), n(p.acomp), n(p.sobre), n(p.drink), n(p.vinho), n(p.cafe), total.toFixed(1), Math.round(total * 6), p.obs || '', p.timestamp];
+    });
+    const csv = [header, ...rows].map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
+    const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = 'naervaer-pedidos.csv'; a.click();
+  }
+
+  function clearAll() {
+    if (confirm('Tem certeza? Isso apagará TODOS os pedidos permanentemente.')) {
+      localStorage.removeItem(STORAGE_KEY);
+      renderPanel();
+    }
+  }
+</script>
+</body>
+</html>
